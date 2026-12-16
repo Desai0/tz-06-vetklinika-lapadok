@@ -1,0 +1,27 @@
+# Формула сборки полной ссылки в Google Таблицах (лист utm, строка 2)
+
+Столбцы:
+- A: number (`U-01`)
+- B: channel
+- C: placement
+- D: utm_source
+- E: utm_medium
+- F: utm_campaign
+- G: utm_content
+- H: page (`index.html`, `vaccines.html#dog`, ...)
+- I: full_url
+
+Формула для ячейки `I2` (учитывает якорь `#dog` в `U-03`, ставя UTM строго перед `#`):
+
+```excel
+=ЕСЛИ(ЕЧИСЛО(НАЙТИ("#";H2));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok.vercel.app/";ЛЕВСИМВ(H2;НАЙТИ("#";H2)-1);"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2;ПРАВСИМВ(H2;ДЛСТР(H2)-НАЙТИ("#";H2)+1));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok.vercel.app/";H2;"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2))
+```
+
+Пояснения к заполненным ячейкам из задания 5.2:
+- `U-04` (`utm_content`): `stories_01` — различие стикера Stories от Reels и био в Instagram.
+- `U-06` (`utm_medium`): `referral` — партнёрское размещение в группе приюта во ВКонтакте.
+- `U-08` (`utm_campaign`): `vaccine_nov_2026` — единая осенне-зимняя акция в закреплённом сообщении Telegram.
+- `U-09` (`utm_content`): `video_claws` — размещение под тематическим роликом по уходу за когтями.
+- `U-10` (`utm_source` / `utm_content`): `blogger_petcare` / `story_01` — переход из сторис первого блогера-партнёра.
+- `U-11` (`utm_source` / `utm_content`): `blogger_dogclub` / `post_01` — переход из поста второго блогера-партнёра.
+- `U-12` (`utm_content`): `cashier_sticker` — переход по наклейке с QR-кодом у кассы в зоомагазине.
