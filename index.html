@@ -5,14 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ЛАПАДОК — ветеринарная клиника 24/7 в Новоозёрске</title>
   <meta name="description" content="Круглосуточная ветеринарная клиника «ЛапаДок»: комплексный осмотр, вакцинация со скидкой 20 % в ноябре, онлайн-календарь прививок и быстрая запись.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ЛАПАДОК — ветеринарная клиника 24/7 в Новоозёрске">
+  <meta property="og:description" content="Круглосуточная ветеринарная клиника «ЛапаДок»: комплексный осмотр, вакцинация со скидкой 20 % в ноябре, онлайн-календарь прививок и быстрая запись.">
+  <meta property="og:image" content="https://tz-06-vetklinika-lapadok.vercel.app/img/og-lapadok.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WYDV4E24R9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WYDV4E24R9');
+  </script>
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/home.js"></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-logo" href="index.html">ЛАПАДОК 24/7</a>
-      <nav aria-label="Основная">
-        <ul class="site-menu">
+      <a class="site-logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span>ЛАПАДОК</span>
+      </a>
+      <a class="header-phone" href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a>
+      <nav class="site-nav" aria-label="Основная">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Меню</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html" aria-current="page">Главная</a></li>
           <li><a href="services.html">Услуги и цены</a></li>
           <li><a href="doctors.html">Врачи</a></li>
@@ -21,46 +48,184 @@
           <li><a href="contacts.html">Запись и контакты</a></li>
         </ul>
       </nav>
-      <a class="header-phone" href="tel:+79006062424">+7 (900) 606-24-24</a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="section">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Акция ноября · Вакцинация −20 %</span>
-          <h1>Бережный приём и защита питомца круглосуточно</h1>
-          <p class="lead-text">Плановый приём с 09:00 до 21:00, ночью — помощь в экстренных случаях. Без постановки диагнозов онлайн: при любых тревожных симптомах запишитесь к врачу.</p>
+          <span class="badge">Акция ноября 2026 · Вакцинация −20 %</span>
+          <h1>Бережный приём и защита питомца 24/7</h1>
+          <p class="lead-text">Комплексная вакцинация кошек (2 400 ₽) и собак (2 900 ₽) со скидкой 20 % в ноябре. Плановый приём с 09:00 до 21:00, ночью — экстренная помощь.</p>
+          <p class="muted">Мы не ставим диагнозы по симптомам на сайте — при любом беспокойстве покажите питомца врачу на очном осмотре.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="contacts.html">Записаться на приём</a>
-            <a class="btn btn-secondary" href="vaccines.html">Календарь прививок</a>
+            <a class="btn btn-primary" href="contacts.html?service=vaccine" data-event="cta_click" data-button-name="hero_vaccine" data-page-section="hero">Записаться на вакцинацию</a>
+            <a class="btn btn-secondary" href="vaccines.html" data-event="cta_click" data-button-name="hero_calendar" data-page-section="hero">Рассчитать график прививок</a>
           </div>
         </div>
         <div class="hero-media">
-          <img src="img/hero-clinic.webp" alt="Щенок на мягком пледе в клинике ЛапаДок" width="960" height="640">
+          <img src="img/hero-clinic.webp" alt="Щенок на мягком пледе в клинике ЛапаДок" width="960" height="640" fetchpriority="high">
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" id="pet-choice">
       <div class="container">
-        <h2>Основные услуги</h2>
+        <h2>Какой у вас питомец?</h2>
+        <p class="lead-text">Выберите вид животного, чтобы увидеть схему профилактики и быстро перейти к расчёту прививок или записи.</p>
+        <div class="pet-selector" role="group" aria-label="Выбор вида питомца">
+          <button type="button" class="btn btn-secondary pet-btn" data-event="pet_type_select" data-pet-type="cat" aria-pressed="true">Кошка</button>
+          <button type="button" class="btn btn-secondary pet-btn" data-event="pet_type_select" data-pet-type="dog" aria-pressed="false">Собака</button>
+          <button type="button" class="btn btn-secondary pet-btn" data-event="pet_type_select" data-pet-type="rabbit" aria-pressed="false">Кролик</button>
+          <button type="button" class="btn btn-secondary pet-btn" data-event="pet_type_select" data-pet-type="other" aria-pressed="false">Другое</button>
+        </div>
+        <div class="pet-preview" aria-live="polite">
+          <img id="pet-preview-img" src="img/pet-cat.webp" alt="Домашняя кошка перед плановым осмотром" width="600" height="400" loading="lazy">
+          <div>
+            <h3 id="pet-preview-title">Кошки и котята</h3>
+            <p id="pet-preview-text">Комплексная вакцинация кошки — 2 400 ₽ (по акции в ноябре −20 %). Котятам первую прививку делают в 8–9 недель, повтор через 3–4 недели, далее раз в год.</p>
+            <a id="pet-preview-link" class="btn btn-primary" href="vaccines.html#cat">Рассчитать прививки для кошки</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services-overview">
+      <div class="container">
+        <h2>Услуги клиники</h2>
+        <p class="lead-text">Вся информация о стоимости приведена по официальному прайсу клиники без скрытых доплат.</p>
         <div class="cards-grid">
-          <article class="card"><h3>Первичный приём</h3><p class="price-tag">1 200 ₽</p></article>
-          <article class="card"><h3>Комплексная вакцинация</h3><p class="price-tag">от 2 400 ₽ (−20 %)</p></article>
-          <article class="card"><h3>Чипирование</h3><p class="price-tag">1 500 ₽</p></article>
-          <article class="card"><h3>Стерилизация кошки</h3><p class="price-tag">от 6 500 ₽</p></article>
-          <article class="card"><h3>Анализы крови</h3><p class="price-tag">от 900 ₽</p></article>
-          <article class="card"><h3>Вызов врача на дом</h3><p class="price-tag">2 500 ₽</p></article>
+          <article class="card">
+            <h3>Первичный приём</h3>
+            <p class="price-tag">1 200 ₽</p>
+            <p>Очный осмотр терапевта, оценка состояния и рекомендации по обследованию.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-consult" data-event="service_view" data-service-name="consult">Подробнее об услуге</a>
+          </article>
+          <article class="card">
+            <h3>Комплексная вакцинация</h3>
+            <p class="price-tag">кошки 2 400 ₽ / собаки 2 900 ₽</p>
+            <p>В ноябре действует акция −20 %. Осмотр перед прививкой и отметка в ветпаспорте.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-vaccine" data-event="service_view" data-service-name="vaccine">Подробнее об услуге</a>
+          </article>
+          <article class="card">
+            <h3>Чипирование</h3>
+            <p class="price-tag">1 500 ₽</p>
+            <p>Установка микрочипа и внесение данных для безопасного поиска питомца и поездок.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-chip" data-event="service_view" data-service-name="chip">Подробнее об услуге</a>
+          </article>
+          <article class="card">
+            <h3>Стерилизация кошки</h3>
+            <p class="price-tag">от 6 500 ₽</p>
+            <p>Плановая операция с предоперационным осмотром и послеоперационным наблюдением.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-sterilization" data-event="service_view" data-service-name="sterilization">Подробнее об услуге</a>
+          </article>
+          <article class="card">
+            <h3>Анализы крови</h3>
+            <p class="price-tag">от 900 ₽</p>
+            <p>Лабораторная диагностика для контроля состояния перед прививкой и при плановом чекапе.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-analysis" data-event="service_view" data-service-name="analysis">Подробнее об услуге</a>
+          </article>
+          <article class="card">
+            <h3>Вызов врача на дом</h3>
+            <p class="price-tag">2 500 ₽</p>
+            <p>Спокойный осмотр и плановая вакцинация дома без стресса от дороги.</p>
+            <a class="btn btn-secondary card-link" href="services.html#service-home_visit" data-event="service_view" data-service-name="home_visit">Подробнее об услуге</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="doctors-overview">
+      <div class="container">
+        <h2>Наши врачи</h2>
+        <p class="lead-text">В клинике принимают 11 специалистов: терапия, хирургия, лаборатория, рентген и УЗИ.</p>
+        <div class="cards-grid">
+          <article class="card doctor-card">
+            <img src="img/doctor-1.webp" alt="Главный врач Маргарита Витальевна Остапенко" width="480" height="480" loading="lazy">
+            <h3>Остапенко Маргарита Витальевна</h3>
+            <p class="muted">Главный врач, терапия · стаж 14 лет</p>
+            <a class="btn btn-secondary card-link" href="doctors.html#doctor-ostapenko" data-event="doctor_view" data-doctor-id="ostapenko" data-specialty="therapy">О враче</a>
+          </article>
+          <article class="card doctor-card">
+            <img src="img/doctor-2.webp" alt="Ветеринарный терапевт Андрей Олегович Соколов" width="480" height="480" loading="lazy">
+            <h3>Соколов Андрей Олегович</h3>
+            <p class="muted">Ветеринарный терапевт, вакцинация · стаж 9 лет</p>
+            <a class="btn btn-secondary card-link" href="doctors.html#doctor-sokolov" data-event="doctor_view" data-doctor-id="sokolov" data-specialty="vaccination">О враче</a>
+          </article>
+          <article class="card doctor-card">
+            <img src="img/doctor-3.webp" alt="Ветеринарный хирург Ольга Сергеевна Ковалёва" width="480" height="480" loading="lazy">
+            <h3>Ковалёва Ольга Сергеевна</h3>
+            <p class="muted">Ветеринарный хирург · стаж 8 лет</p>
+            <a class="btn btn-secondary card-link" href="doctors.html#doctor-kovaleva" data-event="doctor_view" data-doctor-id="kovaleva" data-specialty="surgery">О враче</a>
+          </article>
+          <article class="card doctor-card">
+            <img src="img/doctor-4.webp" alt="Врач УЗИ-диагностики Денис Петрович Морозов" width="480" height="480" loading="lazy">
+            <h3>Морозов Денис Петрович</h3>
+            <p class="muted">УЗИ и лабораторная диагностика · стаж 12 лет</p>
+            <a class="btn btn-secondary card-link" href="doctors.html#doctor-morozov" data-event="doctor_view" data-doctor-id="morozov" data-specialty="ultrasound">О враче</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="accordion">
+          <details data-faq-id="faq_1">
+            <summary>В каком возрасте начинать прививать щенка и котёнка?</summary>
+            <p>Щенков вакцинируют в 8 недель, 12 недель и 16 недель с бешенством, затем ежегодно. Котят — в 8–9 недель с повтором через 3–4 недели, далее раз в год. Точные даты можно рассчитать на странице <a href="vaccines.html">«Прививки»</a>.</p>
+          </details>
+          <details data-faq-id="faq_2">
+            <summary>Можно ли приехать ночью или в выходной день?</summary>
+            <p>Да, клиника «ЛапаДок» работает круглосуточно без выходных. Плановый приём идёт с 09:00 до 21:00, а ночью принимаем в экстренных случаях. В экстренной ситуации позвоните нам по номеру +7 (900) 606-24-24 перед выездом.</p>
+          </details>
+          <details data-faq-id="faq_3">
+            <summary>Что нужно взять с собой на вакцинацию или первичный приём?</summary>
+            <p>Возьмите ветеринарный паспорт питомца (если он уже есть), переноску или поводок с ошейником и результаты прошлых анализов, если они сохранились.</p>
+          </details>
+          <details data-faq-id="faq_4">
+            <summary>Как получить скидку 20 % на комплексную вакцинацию?</summary>
+            <p>Акция «Комплексная вакцинация −20 %» действует в ноябре 2026 года на приём кошек (базовая цена 2 400 ₽) и собак (базовая цена 2 900 ₽). При записи можно указать промокод <a href="pet-kit.html">VAKCINA</a>.</p>
+          </details>
+          <details data-faq-id="faq_5">
+            <summary>Выезжает ли ветеринарный врач на дом?</summary>
+            <p>Да, стоимость вызова врача на дом — 2 500 ₽. Выберите услугу «Вызов врача на дом» в форме записи на странице контактов.</p>
+          </details>
+          <details data-faq-id="faq_6">
+            <summary>Можно ли получить диагноз онлайн, если питомец плохо ест?</summary>
+            <p>Нет, мы не ставим диагнозы по телефону или на сайте — это небезопасно для животного. При любых симптомах важно показать питомца врачу очно.</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>ООО «ЛапаДок» · г. Новоозёрск, ул. Луговая, д. 40 · +7 (900) 606-24-24</p>
+    <div class="container footer-grid">
+      <div>
+        <h2>Ветеринарная клиника «ЛапаДок»</h2>
+        <p>Круглосуточно, без выходных.<br>Плановый приём — 09:00–21:00, ночью — экстренные случаи.</p>
+        <p>614 147, г. Новоозёрск, ул. Луговая, д. 40</p>
+      </div>
+      <div>
+        <h3>Связь и реквизиты</h3>
+        <p>Телефон: <a href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a></p>
+        <p>E-mail: <a href="mailto:vet@lapadok.example" data-event="contact_click" data-contact-type="email">vet@lapadok.example</a></p>
+        <p>ООО «ЛапаДок» · ИНН 9906 410 258 · КПП 990601001 · ОГРН 1219900041189</p>
+        <p><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></p>
+      </div>
+      <div>
+        <h3>Мы в соцсетях</h3>
+        <div class="footer-socials">
+          <a href="https://instagram.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+          <a href="https://vk.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+          <a href="https://t.me/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+          <a href="https://youtube.com/@lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+        </div>
+        <p class="muted" style="color:#c9d8cf;margin-top:0.85rem">Не ставим диагнозы дистанционно: при любых тревожных симптомах у питомца запишитесь на очный приём к врачу.</p>
+      </div>
     </div>
   </footer>
 </body>
