@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись на приём и контакты — клиника «ЛапаДок»</title>
+  <meta name="description" content="Запишите питомца на приём или вакцинацию онлайн, свяжитесь по круглосуточному телефону, в Telegram, WhatsApp или посмотрите адрес на карте.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Запись на приём и контакты — клиника «ЛапаДок»">
+  <meta property="og:description" content="Запишите питомца на приём или вакцинацию онлайн, свяжитесь по круглосуточному телефону, в Telegram, WhatsApp или посмотрите адрес на карте.">
+  <meta property="og:image" content="https://tz-06-vetklinika-lapadok.vercel.app/img/og-lapadok.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/form.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span>ЛАПАДОК</span>
+      </a>
+      <a class="header-phone" href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a>
+      <nav class="site-nav" aria-label="Основная">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Меню</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html">Услуги и цены</a></li>
+          <li><a href="doctors.html">Врачи</a></li>
+          <li><a href="vaccines.html">Прививки</a></li>
+          <li><a href="pet-kit.html">Аптечка</a></li>
+          <li><a href="contacts.html" aria-current="page">Запись и контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container two-col">
+        <div class="form-card">
+          <span class="badge">Быстрая запись 24/7</span>
+          <h1 id="booking-heading">Запись на приём</h1>
+          <p class="lead-text">Оставьте контакты, вид питомца и нужную услугу. Администратор перезвонит для подтверждения времени.</p>
+
+          <form id="booking-form" aria-labelledby="booking-heading" novalidate>
+            <input type="hidden" name="request_id" value="">
+            <input type="hidden" name="utm_source" value="direct">
+            <input type="hidden" name="utm_medium" value="none">
+            <input type="hidden" name="utm_campaign" value="not_set">
+            <input type="hidden" name="utm_content" value="not_set">
+
+            <div class="field">
+              <label for="name">Ваше имя <span aria-hidden="true">*</span></label>
+              <span id="name-hint" class="hint">От 2 до 60 символов, например Анна.</span>
+              <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" required aria-describedby="name-hint" data-error="name-error">
+              <span id="name-error" class="error-msg">Введите имя от 2 до 60 символов.</span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон <span aria-hidden="true">*</span></label>
+              <span id="phone-hint" class="hint">Формат: +7 и 10 цифр, например +7 900 606-24-24.</span>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint" data-error="phone-error">
+              <span id="phone-error" class="error-msg">Введите корректный номер телефона (+7 и 10 цифр).</span>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail (необязательно)</label>
+              <span id="email-hint" class="hint">Для отправки памятки, например name@example.com.</span>
+              <input type="email" id="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="email-hint" data-error="email-error">
+              <span id="email-error" class="error-msg">Проверьте формат e-mail.</span>
+            </div>
+
+            <fieldset id="pet-type-fieldset">
+              <legend>Вид животного <span aria-hidden="true">*</span></legend>
+              <label class="radio-row"><input type="radio" name="pet_type" value="cat" checked> <span>Кошка</span></label>
+              <label class="radio-row"><input type="radio" name="pet_type" value="dog"> <span>Собака</span></label>
+              <label class="radio-row"><input type="radio" name="pet_type" value="rabbit"> <span>Кролик</span></label>
+              <label class="radio-row"><input type="radio" name="pet_type" value="other"> <span>Другое</span></label>
+              <span id="pet_type-error" class="error-msg">Выберите вид животного.</span>
+            </fieldset>
+
+            <div class="field">
+              <label for="service">Услуга <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required data-error="service-error">
+                <option value="vaccine">Комплексная вакцинация (акция −20 %)</option>
+                <option value="consult">Первичный приём (1 200 ₽)</option>
+                <option value="chip">Чипирование (1 500 ₽)</option>
+                <option value="sterilization">Стерилизация кошки (от 6 500 ₽)</option>
+                <option value="analysis">Анализы крови (от 900 ₽)</option>
+                <option value="home_visit">Вызов врача на дом (2 500 ₽)</option>
+              </select>
+              <span id="service-error" class="error-msg">Выберите услугу.</span>
+            </div>
+
+            <div class="field">
+              <label class="checkbox-row">
+                <input type="checkbox" id="consent" name="consent" required data-error="consent-error">
+                <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a> (152-ФЗ).</span>
+              </label>
+              <span id="consent-error" class="error-msg">Необходимо согласие на обработку персональных данных.</span>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary">Отправить заявку</button>
+            <div id="form-status" class="form-status" role="alert" hidden></div>
+          </form>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>Контакты клиники</h2>
+            <p><strong>Адрес:</strong> 614 147, г. Новоозёрск, ул. Луговая, д. 40</p>
+            <p><strong>Режим работы:</strong> круглосуточно, без выходных. Плановый приём — 09:00–21:00, ночью — экстренные случаи.</p>
+            <p><strong>Телефон 24/7:</strong> <a href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a></p>
+            <p><strong>E-mail:</strong> <a href="mailto:vet@lapadok.example" data-event="contact_click" data-contact-type="email">vet@lapadok.example</a></p>
+            <p>
+              <a class="btn btn-secondary" href="https://yandex.ru/maps/?text=%D0%B3.%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%BE%D0%B7%D1%91%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9B%D1%83%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%2C%2040" target="_blank" rel="noopener noreferrer" data-event="map_open" data-map-service="yandex_maps">Открыть адрес на карте</a>
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Мессенджеры</h2>
+            <p>Уточнить время приёма или задать организационный вопрос можно в мессенджерах клиники:</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://t.me/lapadok_smm" target="_blank" rel="noopener noreferrer" data-event="messenger_click" data-messenger="telegram">Написать в Telegram</a>
+              <a class="btn btn-secondary" href="https://wa.me/79006062424" target="_blank" rel="noopener noreferrer" data-event="messenger_click" data-messenger="whatsapp">Написать в WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Ветеринарная клиника «ЛапаДок»</h2>
+        <p>Круглосуточно, без выходных.<br>Плановый приём — 09:00–21:00, ночью — экстренные случаи.</p>
+        <p>614 147, г. Новоозёрск, ул. Луговая, д. 40</p>
+      </div>
+      <div>
+        <h3>Связь и реквизиты</h3>
+        <p>Телефон: <a href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a></p>
+        <p>E-mail: <a href="mailto:vet@lapadok.example" data-event="contact_click" data-contact-type="email">vet@lapadok.example</a></p>
+        <p>ООО «ЛапаДок» · ИНН 9906 410 258 · КПП 990601001 · ОГРН 1219900041189</p>
+        <p><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></p>
+      </div>
+      <div>
+        <h3>Мы в соцсетях</h3>
+        <div class="footer-socials">
+          <a href="https://instagram.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+          <a href="https://vk.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+          <a href="https://t.me/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+          <a href="https://youtube.com/@lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+        </div>
+        <p class="muted" style="color:#c9d8cf;margin-top:0.85rem">Не ставим диагнозы дистанционно: при любых тревожных симптомах у питомца запишитесь на очный приём к врачу.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
