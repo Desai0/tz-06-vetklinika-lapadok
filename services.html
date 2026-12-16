@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги и цены — ветеринарная клиника «ЛапаДок»</title>
+  <meta name="description" content="Первичный приём, комплексная вакцинация кошек и собак, чипирование, стерилизация кошки, анализы крови, УЗИ, вызов врача на дом и прайс-лист PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Услуги и цены — ветеринарная клиника «ЛапаДок»">
+  <meta property="og:description" content="Первичный приём, комплексная вакцинация кошек и собак, чипирование, стерилизация кошки, анализы крови, УЗИ, вызов врача на дом и прайс-лист PDF.">
+  <meta property="og:image" content="https://tz-06-vetklinika-lapadok.vercel.app/img/og-lapadok.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/nav.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span>ЛАПАДОК</span>
+      </a>
+      <a class="header-phone" href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a>
+      <nav class="site-nav" aria-label="Основная">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Меню</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html" aria-current="page">Услуги и цены</a></li>
+          <li><a href="doctors.html">Врачи</a></li>
+          <li><a href="vaccines.html">Прививки</a></li>
+          <li><a href="pet-kit.html">Аптечка</a></li>
+          <li><a href="contacts.html">Запись и контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <span class="badge">Прайс-лист ООО «ЛапаДок»</span>
+        <h1>Услуги и цены</h1>
+        <p class="lead-text">Фиксированные базовые цены. Перед любой процедурой врач проводит очный осмотр. В ноябре 2026 действует скидка 20 % на комплексную вакцинацию.</p>
+        <div class="cards-grid">
+          <article class="card" id="service-consult">
+            <h2>Первичный приём</h2>
+            <p class="price-tag">1 200 ₽</p>
+            <p>Осмотр животного, сбор анамнеза, оценка общего состояния и подбор плана обследования.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-consult" data-event="service_view" data-service-name="consult">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=consult" data-event="select_service" data-service-name="consult" data-price-from="1200">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-vaccine">
+            <h2>Комплексная вакцинация</h2>
+            <p class="price-tag">кошки 2 400 ₽ · собаки 2 900 ₽ (−20 %)</p>
+            <p>Вакцинация кошек, собак и кроликов (с 6 недель) с осмотром врача и оформлением паспорта.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="vaccines.html" data-event="service_view" data-service-name="vaccine">Календарь</a>
+              <a class="btn btn-primary" href="contacts.html?service=vaccine" data-event="select_service" data-service-name="vaccine" data-price-from="2400">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-chip">
+            <h2>Чипирование</h2>
+            <p class="price-tag">1 500 ₽</p>
+            <p>Быстрая безболезненная установка микрочипа и регистрация номера чипа в базе.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-chip" data-event="service_view" data-service-name="chip">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=chip" data-event="select_service" data-service-name="chip" data-price-from="1500">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-sterilization">
+            <h2>Стерилизация кошки</h2>
+            <p class="price-tag">от 6 500 ₽</p>
+            <p>Плановая хирургическая процедура с бережным сопровождением в дневном стационаре.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-sterilization" data-event="service_view" data-service-name="sterilization">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=sterilization" data-event="select_service" data-service-name="sterilization" data-price-from="6500">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-analysis">
+            <h2>Анализы крови</h2>
+            <p class="price-tag">от 900 ₽</p>
+            <p>Исследования в собственной лаборатории клиники для оценки показателей здоровья.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-analysis" data-event="service_view" data-service-name="analysis">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=analysis" data-event="select_service" data-service-name="analysis" data-price-from="900">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-ultrasound">
+            <h2>УЗИ-диагностика</h2>
+            <p class="price-tag">1 800 ₽</p>
+            <p>Ультразвуковое исследование брюшной полости и органов по направлению врача.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-ultrasound" data-event="service_view" data-service-name="ultrasound">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=consult" data-event="select_service" data-service-name="ultrasound" data-price-from="1800">Записаться на услугу</a>
+            </div>
+          </article>
+          <article class="card" id="service-home_visit">
+            <h2>Вызов врача на дом</h2>
+            <p class="price-tag">2 500 ₽</p>
+            <p>Осмотр, базовая помощь и плановая вакцинация у вас дома без поездки в клинику.</p>
+            <div class="hero-actions card-link">
+              <a class="btn btn-secondary" href="#service-home_visit" data-event="service_view" data-service-name="home_visit">Описание</a>
+              <a class="btn btn-primary" href="contacts.html?service=home_visit" data-event="select_service" data-service-name="home_visit" data-price-from="2500">Записаться на услугу</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Скачать прайс-лист в PDF</h2>
+        <p class="lead-text">Сохраните официальный прайс-лист ООО «ЛапаДок» с адресом, часами работы и актуальными тарифами.</p>
+        <a class="btn btn-primary" href="files/price-2026.pdf" download="price-2026.pdf">Скачать прайс PDF (price-2026.pdf)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Ветеринарная клиника «ЛапаДок»</h2>
+        <p>Круглосуточно, без выходных.<br>Плановый приём — 09:00–21:00, ночью — экстренные случаи.</p>
+        <p>614 147, г. Новоозёрск, ул. Луговая, д. 40</p>
+      </div>
+      <div>
+        <h3>Связь и реквизиты</h3>
+        <p>Телефон: <a href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a></p>
+        <p>E-mail: <a href="mailto:vet@lapadok.example" data-event="contact_click" data-contact-type="email">vet@lapadok.example</a></p>
+        <p>ООО «ЛапаДок» · ИНН 9906 410 258 · КПП 990601001 · ОГРН 1219900041189</p>
+        <p><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></p>
+      </div>
+      <div>
+        <h3>Мы в соцсетях</h3>
+        <div class="footer-socials">
+          <a href="https://instagram.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+          <a href="https://vk.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+          <a href="https://t.me/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+          <a href="https://youtube.com/@lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+        </div>
+        <p class="muted" style="color:#c9d8cf;margin-top:0.85rem">Не ставим диагнозы дистанционно: при любых тревожных симптомах у питомца запишитесь на очный приём к врачу.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

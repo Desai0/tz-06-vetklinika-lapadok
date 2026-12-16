@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Врачи клиники — ветеринарная клиника «ЛапаДок»</title>
+  <meta name="description" content="Команда врачей круглосуточной клиники «ЛапаДок»: терапевты, хирург и УЗИ-диагност. Бережный приём животных 24/7.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Врачи клиники — ветеринарная клиника «ЛапаДок»">
+  <meta property="og:description" content="Команда врачей круглосуточной клиники «ЛапаДок»: терапевты, хирург и УЗИ-диагност. Бережный приём животных 24/7.">
+  <meta property="og:image" content="https://tz-06-vetklinika-lapadok.vercel.app/img/og-lapadok.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/nav.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="img/favicon.svg" alt="" width="32" height="32">
+        <span>ЛАПАДОК</span>
+      </a>
+      <a class="header-phone" href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a>
+      <nav class="site-nav" aria-label="Основная">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Меню</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html">Услуги и цены</a></li>
+          <li><a href="doctors.html" aria-current="page">Врачи</a></li>
+          <li><a href="vaccines.html">Прививки</a></li>
+          <li><a href="pet-kit.html">Аптечка</a></li>
+          <li><a href="contacts.html">Запись и контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <span class="badge">Команда из 11 специалистов 24/7</span>
+        <h1>Врачи клиники «ЛапаДок»</h1>
+        <p class="lead-text">Опытные терапевты, хирурги, специалисты лаборатории, рентгена и УЗИ. Нажмите на карточку врача, чтобы посмотреть профиль, или перейдите к записи.</p>
+        <div class="cards-grid">
+          <article class="card doctor-card" id="doctor-ostapenko">
+            <img src="img/doctor-1.webp" alt="Главный врач Маргарита Витальевна Остапенко" width="480" height="480">
+            <h2>Остапенко Маргарита Витальевна</h2>
+            <p class="price-tag">Главный врач, терапия</p>
+            <p>Стаж работы: 14 лет. Ведёт первичный приём, сложные терапевтические случаи и составляет индивидуальные схемы наблюдения.</p>
+            <a class="btn btn-secondary card-link" href="#doctor-ostapenko" data-event="doctor_view" data-doctor-id="ostapenko" data-specialty="therapy">Смотреть профиль</a>
+          </article>
+          <article class="card doctor-card" id="doctor-sokolov">
+            <img src="img/doctor-2.webp" alt="Ветеринарный терапевт Андрей Олегович Соколов" width="480" height="480">
+            <h2>Соколов Андрей Олегович</h2>
+            <p class="price-tag">Ветеринарный терапевт</p>
+            <p>Стаж работы: 9 лет. Специализируется на плановой вакцинации котят и щенков, чипировании и профилактических осмотрах.</p>
+            <a class="btn btn-secondary card-link" href="#doctor-sokolov" data-event="doctor_view" data-doctor-id="sokolov" data-specialty="vaccination">Смотреть профиль</a>
+          </article>
+          <article class="card doctor-card" id="doctor-kovaleva">
+            <img src="img/doctor-3.webp" alt="Ветеринарный хирург Ольга Сергеевна Ковалёва" width="480" height="480" loading="lazy">
+            <h2>Ковалёва Ольга Сергеевна</h2>
+            <p class="price-tag">Ветеринарный хирург</p>
+            <p>Стаж работы: 8 лет. Проводит плановые операции, стерилизацию кошек и оказывает круглосуточную экстренную помощь.</p>
+            <a class="btn btn-secondary card-link" href="#doctor-kovaleva" data-event="doctor_view" data-doctor-id="kovaleva" data-specialty="surgery">Смотреть профиль</a>
+          </article>
+          <article class="card doctor-card" id="doctor-morozov">
+            <img src="img/doctor-4.webp" alt="Врач УЗИ-диагностики Денис Петрович Морозов" width="480" height="480" loading="lazy">
+            <h2>Морозов Денис Петрович</h2>
+            <p class="price-tag">УЗИ и лабораторная диагностика</p>
+            <p>Стаж работы: 12 лет. Выполняет ультразвуковую диагностику, рентген-контроль и расшифровку анализов крови.</p>
+            <a class="btn btn-secondary card-link" href="#doctor-morozov" data-event="doctor_view" data-doctor-id="morozov" data-specialty="ultrasound">Смотреть профиль</a>
+          </article>
+        </div>
+
+        <div class="notice-box" style="margin-top:2rem">
+          <p><strong>Готовы выбрать удобное время?</strong> Оставьте заявку онлайн — администратор подтвердит свободное окно к нужному специалисту.</p>
+          <a class="btn btn-primary" href="contacts.html" data-event="cta_click" data-button-name="doctors_book" data-page-section="doctors">Записаться к врачу</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Ветеринарная клиника «ЛапаДок»</h2>
+        <p>Круглосуточно, без выходных.<br>Плановый приём — 09:00–21:00, ночью — экстренные случаи.</p>
+        <p>614 147, г. Новоозёрск, ул. Луговая, д. 40</p>
+      </div>
+      <div>
+        <h3>Связь и реквизиты</h3>
+        <p>Телефон: <a href="tel:+79006062424" data-event="contact_click" data-contact-type="phone">+7 (900) 606-24-24</a></p>
+        <p>E-mail: <a href="mailto:vet@lapadok.example" data-event="contact_click" data-contact-type="email">vet@lapadok.example</a></p>
+        <p>ООО «ЛапаДок» · ИНН 9906 410 258 · КПП 990601001 · ОГРН 1219900041189</p>
+        <p><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></p>
+      </div>
+      <div>
+        <h3>Мы в соцсетях</h3>
+        <div class="footer-socials">
+          <a href="https://instagram.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+          <a href="https://vk.com/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+          <a href="https://t.me/lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+          <a href="https://youtube.com/@lapadok_vet" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+        </div>
+        <p class="muted" style="color:#c9d8cf;margin-top:0.85rem">Не ставим диагнозы дистанционно: при любых тревожных симптомах у питомца запишитесь на очный приём к врачу.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
