@@ -1,4 +1,5 @@
-const SPREADSHEET_ID = 'REPLACE_WITH_YOUR_SPREADSHEET_ID';
+const SPREADSHEET_ID = '1eaA2wDtDWzxWTKe-eKjxnElTi3tMo-c5TNq_ToiFp0w';
+const LIVE_SITE_BASE = 'https://tz-06-vetklinika-lapadok-taupe.vercel.app/';
 const LEADS_SHEET_NAME = 'leads';
 const UTM_SHEET_NAME = 'utm';
 
@@ -81,6 +82,10 @@ function hasDuplicateRequestId(sheet, requestId) {
   return false;
 }
 
+function doGet() {
+  return jsonResponse({ ok: true, service: 'lapadok-leads' });
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
@@ -128,6 +133,8 @@ function doPost(e) {
 
 function setupSpreadsheet() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  ss.rename('LapaDok — Leads');
+
   const leadsHeaders = [
     'request_id', 'created_at', 'name', 'phone', 'email',
     'pet_type', 'service', 'utm_source', 'utm_medium',
@@ -149,13 +156,13 @@ function setupSpreadsheet() {
   leads.getRange('L2:L').setDataValidation(statusRule);
 
   const dupRule = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=AND(A2<>"";COUNTIF($A$2:$A;A2)>1)')
+    .whenFormulaSatisfied('=AND(A2<>"",COUNTIF($A$2:$A,A2)>1)')
     .setBackground('#FFE0B2')
     .setRanges([leads.getRange('A2:A')])
     .build();
 
   const missingRule = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=AND($A2<>"";OR($C2="";$D2="";$F2="";$G2=""))')
+    .whenFormulaSatisfied('=AND($A2<>"",OR($C2="",$D2="",$F2="",$G2=""))')
     .setBackground('#FAD2CF')
     .setRanges([leads.getRange('A2:L')])
     .build();
@@ -172,4 +179,50 @@ function setupSpreadsheet() {
     'short_url', 'post_url', 'published_at',
   ]]);
   utm.setFrozenRows(1);
+
+  const utmRows = [
+    ['U-01', 'Instagram', 'ссылка в шапке профиля', 'instagram', 'social', 'vaccine_nov_2026', 'bio', 'index.html', '', '', '', 'pending_manual_publish'],
+    ['U-02', 'Instagram', 'автоответ под Reel (ManyChat)', 'instagram', 'social', 'vaccine_nov_2026', 'reel_kit_01', 'pet-kit.html', '', '', '', 'pending_manual_publish'],
+    ['U-03', 'Instagram', 'автоответ ветка «ЩЕНОК»', 'instagram', 'social', 'puppy_nov_2026', 'reel_kit_01_puppy', 'vaccines.html#dog', '', '', '', 'pending_manual_publish'],
+    ['U-04', 'Instagram', 'ссылка-стикер в Stories', 'instagram', 'social', 'vaccine_nov_2026', 'stories_01', 'vaccines.html', '', '', '', 'pending_manual_publish'],
+    ['U-05', 'ВКонтакте', 'пост в сообществе', 'vk', 'social', 'vaccine_nov_2026', 'post_01', 'vaccines.html', '', 'https://clck.ru/3XhDE5', '', 'pending_manual_publish'],
+    ['U-06', 'ВКонтакте', 'пост в группе приюта (партнёр)', 'vk', 'referral', 'vaccine_nov_2026', 'shelter_post', 'index.html', '', 'https://clck.ru/3XhDEW', '', 'pending_manual_publish'],
+    ['U-07', 'Telegram', 'пост в канале клиники', 'telegram', 'social', 'vaccine_nov_2026', 'post_01', 'vaccines.html', '', 'https://clck.ru/3XhDEZ', '', 'pending_manual_publish'],
+    ['U-08', 'Telegram', 'закреплённое сообщение', 'telegram', 'social', 'vaccine_nov_2026', 'pinned', 'index.html', '', 'https://clck.ru/3XhDEa', '', 'pending_manual_publish'],
+    ['U-09', 'YouTube', 'описание видео «Как подстричь когти кошке»', 'youtube', 'social', 'vaccine_nov_2026', 'video_claws', 'pet-kit.html', '', '', '', 'pending_manual_publish'],
+    ['U-10', 'Блогер 1', 'ссылка у партнёра', 'blogger_petcare', 'affiliate', 'vaccine_nov_2026', 'story_01', 'index.html', '', '', '', 'pending_manual_publish'],
+    ['U-11', 'Блогер 2', 'ссылка у партнёра', 'blogger_dogclub', 'affiliate', 'vaccine_nov_2026', 'post_01', 'vaccines.html', '', '', '', 'pending_manual_publish'],
+    ['U-12', 'Зоомагазины', 'QR-код на наклейке у кассы', 'petshop_qr', 'qr', 'vaccine_nov_2026', 'cashier_sticker', 'vaccines.html', '', '', '', 'pending_manual_publish'],
+  ];
+  utm.getRange(2, 1, utmRows.length, 12).setValues(utmRows);
+  for (let rowIdx = 2; rowIdx <= utmRows.length + 1; rowIdx++) {
+    const formula =
+      '=IF(ISNUMBER(FIND("#",H' + rowIdx + ')),' +
+      'CONCATENATE("' + LIVE_SITE_BASE + '",LEFT(H' + rowIdx + ',FIND("#",H' + rowIdx + ')-1),' +
+      '"?utm_source=",D' + rowIdx + ',"&utm_medium=",E' + rowIdx + ',"&utm_campaign=",F' + rowIdx + ',"&utm_content=",G' + rowIdx + ',' +
+      'RIGHT(H' + rowIdx + ',LEN(H' + rowIdx + ')-FIND("#",H' + rowIdx + ')+1)),' +
+      'CONCATENATE("' + LIVE_SITE_BASE + '",H' + rowIdx + ',"?utm_source=",D' + rowIdx + ',"&utm_medium=",E' + rowIdx + ',"&utm_campaign=",F' + rowIdx + ',"&utm_content=",G' + rowIdx + '))';
+    utm.getRange(rowIdx, 9).setFormula(formula);
+  }
+
+  let ga4Traffic = ss.getSheetByName('ga4_traffic');
+  if (!ga4Traffic) ga4Traffic = ss.insertSheet('ga4_traffic');
+  ga4Traffic.getRange(1, 1, 1, 7).setValues([[
+    'date', 'utm_source', 'utm_medium', 'utm_campaign', 'sessions', 'active_users', 'generate_lead',
+  ]]);
+  ga4Traffic.setFrozenRows(1);
+
+  let ga4Leads = ss.getSheetByName('ga4_leads');
+  if (!ga4Leads) ga4Leads = ss.insertSheet('ga4_leads');
+  ga4Leads.getRange(1, 1, 1, 4).setValues([[
+    'date', 'utm_source', 'utm_campaign', 'generate_lead',
+  ]]);
+  ga4Leads.setFrozenRows(1);
+
+  ['Лист1', 'Sheet1'].forEach((defaultName) => {
+    const defSheet = ss.getSheetByName(defaultName);
+    if (defSheet && ss.getSheets().length > 1) {
+      ss.deleteSheet(defSheet);
+    }
+  });
 }

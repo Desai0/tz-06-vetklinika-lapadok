@@ -178,7 +178,7 @@
       return;
     }
 
-    const receiverUrl = form.dataset.endpoint || 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYED_WEB_APP_ID/exec';
+    const receiverUrl = form.dataset.endpoint || 'https://script.google.com/macros/s/AKfycbwaNb74tFcoZEJfSAIkpU6QqNn-pbpQ7jQbchI2Uln6OjxltzVFRzKPhBIGRZL1wxY/exec';
     const requestId = form.elements.namedItem('request_id')?.value || generateRequestId();
     const payload = {
       request_id: requestId,

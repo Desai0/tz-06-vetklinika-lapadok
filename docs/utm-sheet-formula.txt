@@ -14,7 +14,7 @@
 Формула для ячейки `I2` (учитывает якорь `#dog` в `U-03`, ставя UTM строго перед `#`):
 
 ```excel
-=ЕСЛИ(ЕЧИСЛО(НАЙТИ("#";H2));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok.vercel.app/";ЛЕВСИМВ(H2;НАЙТИ("#";H2)-1);"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2;ПРАВСИМВ(H2;ДЛСТР(H2)-НАЙТИ("#";H2)+1));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok.vercel.app/";H2;"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2))
+=ЕСЛИ(ЕЧИСЛО(НАЙТИ("#";H2));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok-taupe.vercel.app/";ЛЕВСИМВ(H2;НАЙТИ("#";H2)-1);"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2;ПРАВСИМВ(H2;ДЛСТР(H2)-НАЙТИ("#";H2)+1));СЦЕПИТЬ("https://tz-06-vetklinika-lapadok-taupe.vercel.app/";H2;"?utm_source=";D2;"&utm_medium=";E2;"&utm_campaign=";F2;"&utm_content=";G2))
 ```
 
 Пояснения к заполненным ячейкам из задания 5.2:
