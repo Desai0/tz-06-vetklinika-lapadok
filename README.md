@@ -4,11 +4,11 @@
 
 | Объект | Ссылка / статус |
 |---|---|
-| Сайт на Vercel | *Ожидает публикации (локальный репозиторий готов; внешний push/deploy не выполнялись)* |
-| Google Таблица (`LapaDok — Leads`) | *Ожидает создания после освобождения места на Google Диске (код приёмника и разметки готов в `apps-script/Code.gs`)* |
-| Дашборд Yandex DataLens | *Ожидает накопления живых данных за 24–48 ч после публикации* |
-| Публикации в соцсетях (Instagram, ВКонтакте, Telegram, YouTube) | *Реестр готов в `docs/utm.csv`, внешние публикации не выполнялись* |
-| Reel с автоответами ManyChat | *Ветки `АПТЕЧКА` (`U-02`) и `ЩЕНОК` (`U-03`) описаны по разделу 7 ТЗ-06, публикация не выполнялась* |
+| Сайт на Vercel | https://tz-06-vetklinika-lapadok-taupe.vercel.app (GitHub: https://github.com/Desai0/tz-06-vetklinika-lapadok) |
+| Google Таблица (`LapaDok — Leads`) | https://docs.google.com/spreadsheets/d/1eaA2wDtDWzxWTKe-eKjxnElTi3tMo-c5TNq_ToiFp0w/edit |
+| Дашборд Yandex DataLens | https://datalens.ru/1j8nb0b83m1ij-lapadok-vaccine-nov-2026 (воркбук: https://datalens.ru/workbooks/3l9k3qxrvhsml, приватный доступ без публичной ссылки) |
+| Публикации в соцсетях (Instagram, ВКонтакте, Telegram, YouTube) | *Реестр с формулами `full_url` и короткими ссылками `clck.ru` (`U-05`–`U-08`) готов в `docs/utm.csv` и листе `utm`; внешние публикации не выполнялись (требуются отдельные брендовые аккаунты компании и два одногруппника по п. 5.4 ТЗ-06).* |
+| Reel с автоответами ManyChat | *Ветки `АПТЕЧКА` (`U-02`) и `ЩЕНОК` (`U-03`) описаны по разделу 7 ТЗ-06, публикация не выполнялась без отдельного бизнес-аккаунта Instagram.* |
 
 - **Идентификатор ресурса GA4:** `G-WYDV4E24R9` (ресурс «ЛАПАДОК — сайт», Property ID `570330660`, поток `LapaDok Web` `16561089104`)
 - **Доступ Viewer к ресурсу GA4 выдан:** ___ *(укажите e-mail Заказчика в Admin → Property access management перед сдачей)*
@@ -28,8 +28,9 @@
 
 ## Текущий статус выполнения
 
-- Реализован полный статический сайт из 8 страниц (`index.html`, `services.html`, `doctors.html`, `vaccines.html`, `pet-kit.html`, `contacts.html`, `thanks.html`, `privacy.html`) и `404.html` без сборщиков и фреймворков.
-- В GA4 создан ресурс `ЛАПАДОК — сайт` (`G-WYDV4E24R9`), включена расширенная статистика (включая взаимодействия с формами), зарегистрированы все 7 пользовательских параметров уровня события (`button_name`, `page_section`, `pet_type`, `service_name`, `age_weeks`, `lead_service`, `messenger`) и отмечены 3 ключевых события (`generate_lead`, `contact_click`, `messenger_click`).
-- События сайта (`js/analytics.js`), расчёт прививок (`И-13`), валидация формы (`И-04`), дедупликация `request_id` (`И-05`) и сквозная отправка контрольной заявки (`И-03` на локальном тестовом приёмнике по логике `apps-script/Code.gs`) проверены с подтверждением поступления 17 событий, параметров и ключевых событий (`generate_lead`, `contact_click`) в GA4 Realtime Overview и в отчёте Mobile Lighthouse (`Performance: 99`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100`; снимки в `screens/ga4/`, `screens/` и `screens/lighthouse/`).
-- Не получилось: развернуть Google Таблицу и Apps Script в облаке (на Google Диске аккаунта закончилось место — 52.37 ГБ из 15 ГБ), а также выполнить внешние публикации и пуш на GitHub/Vercel (ограничение этапа — локальная подготовка без внешней отправки).
+- Реализован и развёрнут на Vercel статический сайт из 8 страниц (`index.html`, `services.html`, `doctors.html`, `vaccines.html`, `pet-kit.html`, `contacts.html`, `thanks.html`, `privacy.html`) и `404.html` без сборщиков и фреймворков (автодеплой из ветки `main`).
+- В GA4 создан ресурс `ЛАПАДОК — сайт` (`G-WYDV4E24R9`, поток `https://tz-06-vetklinika-lapadok-taupe.vercel.app`), включена расширенная статистика (включая взаимодействия с формами), зарегистрированы 7 пользовательских параметров уровня события, отмечены 3 ключевых события (`generate_lead`, `contact_click`, `messenger_click`), создана коллекция `ЛАПАДОК` с отчётом `Кампания vaccine_nov_2026`, правило Custom Insight и все 5 исследований (Explore) с сегментами `Instagram Sessions` и `Direct Sessions`.
+- Настроена Google Таблица `LapaDok — Leads` (`leads`, `utm`, `ga4_traffic`, `ga4_leads`) и развёрнуто веб-приложение Apps Script (`Anyone`). Пройдены боевые проверки `И-01`–`И-05`, `И-08`, `И-09`, `И-10`, `И-13`: все 7/7 тестовых заявок (`Приёмка ТЗ-06/2026` и `Тест U-05..U-12`) записались в лист `leads` с UTM-метками, `Тест U-05` переведён в `visited` (`Приём состоялся = 1` в DataLens), дубль `request_id` отклонён (`И-05`), в GA4 Realtime зафиксированы все 7 живых `generate_lead` по `lead_source`. Отчёт Mobile Lighthouse на боевом URL: `Performance: 96`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100` (снимки в `screens/`).
+- Построен приватный 3-вкладочный дашборд Yandex DataLens `ЛАПАДОК — vaccine_nov_2026` (`Трафик`, `Заявки`, `Кампании`; поля ПДн `name`, `phone`, `email` скрыты в датасете `lapadok_leads`).
+- Не получилось: опубликовать посты и автоответы ManyChat в реальных соцсетях (по п. 5.4 и 7 ТЗ-06 запрещено использовать личные аккаунты — требуются отдельные брендовые аккаунты клиники и два одногруппника-партнёра); стандартные отчёты GA4 `Traffic acquisition` обрабатывают новые сеансы с задержкой 24–48 ч; также владельцу таблицы (`e835171@gmail.com`) рекомендуется явно добавить аккаунт скрипта `kolobokevgenij83@gmail.com` в редакторы и затем переключить общий доступ ссылки с `Editor` на `Viewer`.
 - Нейросеть использовалась для: проектирования структуры, вёрстки статических страниц HTML/CSS, написания модульного vanilla JS (аналитика, калькулятор прививок, копирование промокода, доступная валидация формы), кода приёмника Apps Script, документации и автоматизированной проверки.
