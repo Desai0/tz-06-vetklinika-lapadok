@@ -6,6 +6,7 @@
 |---|---|
 | Сайт на Vercel | https://tz-06-vetklinika-lapadok-taupe.vercel.app (GitHub: https://github.com/Desai0/tz-06-vetklinika-lapadok) |
 | Описание работы `docs/opisanie.md` | https://github.com/Desai0/tz-06-vetklinika-lapadok/blob/main/docs/opisanie.md |
+| Схема работы `docs/scheme.png` | https://github.com/Desai0/tz-06-vetklinika-lapadok/blob/main/docs/scheme.png |
 | Презентация `presentation/zashchita.pdf` | https://github.com/Desai0/tz-06-vetklinika-lapadok/blob/main/presentation/zashchita.pdf |
 | Google Таблица (`LapaDok — Leads`) | https://docs.google.com/spreadsheets/d/1eaA2wDtDWzxWTKe-eKjxnElTi3tMo-c5TNq_ToiFp0w/edit?usp=sharing (доступ по ссылке: Читатель / Viewer; `kolobokevgenij83@gmail.com` добавлен в редакторы) |
 | Дашборд Yandex DataLens | https://datalens.yandex/1j8nb0b83m1ij?_share_link=public (публичная ссылка без логина; воркбук: https://datalens.ru/workbooks/3l9k3qxrvhsml) |
