@@ -5,6 +5,8 @@
 | Объект | Ссылка / статус |
 |---|---|
 | Сайт на Vercel | https://tz-06-vetklinika-lapadok-taupe.vercel.app (GitHub: https://github.com/Desai0/tz-06-vetklinika-lapadok) |
+| Описание работы `docs/opisanie.md` | https://github.com/Desai0/tz-06-vetklinika-lapadok/blob/main/docs/opisanie.md |
+| Презентация `presentation/zashchita.pdf` | https://github.com/Desai0/tz-06-vetklinika-lapadok/blob/main/presentation/zashchita.pdf |
 | Google Таблица (`LapaDok — Leads`) | https://docs.google.com/spreadsheets/d/1eaA2wDtDWzxWTKe-eKjxnElTi3tMo-c5TNq_ToiFp0w/edit |
 | Дашборд Yandex DataLens | https://datalens.ru/1j8nb0b83m1ij-lapadok-vaccine-nov-2026 (воркбук: https://datalens.ru/workbooks/3l9k3qxrvhsml, приватный доступ без публичной ссылки) |
 | Публикации в соцсетях (Instagram, ВКонтакте, Telegram, YouTube) | Instagram Reel (`@_desay__`): https://www.instagram.com/_desay__/reel/DhCiJPWIq1C/ (`U-02`, `U-03`); короткие ссылки `clck.ru` для `U-05`–`U-08` готовы в `docs/utm.csv`; ВК и Telegram не публиковались (не авторизованы), YouTube пропущен по решению исполнителя. |
