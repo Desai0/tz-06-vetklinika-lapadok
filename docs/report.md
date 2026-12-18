@@ -25,40 +25,57 @@
 
 ### Стандартные отчёты GA4 и Realtime (`G-WYDV4E24R9`)
 
-![Traffic acquisition](../screens/reports/traffic-acquisition.png)
+![Traffic acquisition](../screens/reports/traffic-acquisition.png)  
+*Рис. 1. Стандартный отчёт `Traffic acquisition` в GA4.*
 
-![Library — коллекция ЛАПАДОК](../screens/reports/library.png)
+![Library — коллекция ЛАПАДОК](../screens/reports/library.png)  
+*Рис. 2. Раздел `Library`: опубликованная коллекция «ЛАПАДОК» с отчётом «Кампания vaccine_nov_2026».*
 
-![Custom Insight — падение трафика Instagram](../screens/reports/custom-insight.png)
+![Custom Insight — падение трафика Instagram](../screens/reports/custom-insight.png)  
+*Рис. 3. Настроенное правило `Custom Insight` для ежедневного контроля трафика из Instagram.*
 
-![GA4 Realtime — события и конверсии](../screens/ga4/realtime-live.png)
+![GA4 Realtime — события и конверсии](../screens/ga4/realtime-live.png)  
+*Рис. 4. Отчёт `Realtime overview`: живые события сайта и ключевое событие `generate_lead`.*
 
-![GA4 Realtime — источники generate_lead по lead_source](../screens/ga4/realtime-lead-sources.png)
+![GA4 Realtime — источники generate_lead по lead_source](../screens/ga4/realtime-lead-sources.png)  
+*Рис. 5. Детализация `generate_lead` по параметру `lead_source` — все 7 тестовых каналов.*
 
 ### Исследования GA4 (Explore)
 
-![Свободная форма](../screens/explore/free-form.png)
+![Свободная форма](../screens/explore/free-form.png)  
+*Рис. 6. Исследование `ЛАПАДОК · Свободная форма` со сравнением сегментов `Instagram Sessions` и `Direct Sessions`.*
 
-![Воронка (открытая и закрытая)](../screens/explore/funnel.png)
+![Воронка (открытая и закрытая)](../screens/explore/funnel.png)  
+*Рис. 7. Исследование `ЛАПАДОК · Воронка`: 5 шагов от `page_view` до `generate_lead` (Open и Closed).*
 
-![Воронка со временем (10 минут)](../screens/explore/funnel-time.png)
+![Воронка со временем (10 минут)](../screens/explore/funnel-time.png)  
+*Рис. 8. Исследование `ЛАПАДОК · Воронка со временем` с ограничением 10 минут перед `form_start` и разбивкой `Device category`.*
 
-![Путь от pet-kit.html](../screens/explore/path.png)
+![Путь от pet-kit.html](../screens/explore/path.png)  
+*Рис. 9. Исследование `ЛАПАДОК · Путь` от страницы аптечки `pet-kit.html` до подтверждения заявки.*
 
-![Обратный путь к generate_lead](../screens/explore/reverse-path.png)
+![Обратный путь к generate_lead](../screens/explore/reverse-path.png)  
+*Рис. 10. Исследование `ЛАПАДОК · Обратный путь` от целевого события `generate_lead`.*
 
 ### DataLens, Google Таблица, ManyChat и UTM
 
-![DataLens — публичный доступ и вкладка Трафик](../screens/datalens/public-link.png)
+![DataLens — публичный доступ и вкладка Трафик](../screens/datalens/public-link.png)  
+*Рис. 11. Публичный дашборд Yandex DataLens `ЛАПАДОК — vaccine_nov_2026`, вкладка «Трафик».*
 
-![DataLens — вкладка Заявки (И-10)](../screens/datalens/leads.png)
+![DataLens — вкладка Заявки (И-10)](../screens/datalens/leads.png)  
+*Рис. 12. Вкладка «Заявки» в DataLens (испытание `И-10`: `Приём состоялся = 1`, ПДн скрыты).*
 
-![DataLens — вкладка Кампании (И-09)](../screens/datalens/campaigns.png)
+![DataLens — вкладка Кампании (И-09)](../screens/datalens/campaigns.png)  
+*Рис. 13. Вкладка «Кампании» в DataLens (испытание `И-09`: сквозной фильтр периода по 3 датасетам).*
 
-![Google Таблица leads (7 заявок и статусы)](../screens/sheets/leads.png)
+![Google Таблица leads (7 заявок и статусы)](../screens/sheets/leads.png)  
+*Рис. 14. Лист `leads` в Google Таблице `LapaDok — Leads` с 7 тестовыми заявками, UTM-метками и статусами.*
 
-![Instagram Reel @_desay__](../screens/instagram/reel-post.png)
+![Instagram Reel @_desay__](../screens/instagram/reel-post.png)  
+*Рис. 15. Опубликованный Reel в Instagram (`@_desay__`, `DhCiJPWIq1C`) для запуска автоответов.*
 
-![ManyChat LIVE автоматизации](../screens/instagram/manychat-live.png)
+![ManyChat LIVE автоматизации](../screens/instagram/manychat-live.png)  
+*Рис. 16. Активные `LIVE`-автоматизации в ManyChat (`АПТЕЧКА` → `U-02`, `ЩЕНОК` → `U-03`).*
 
-![Короткая ссылка clck.ru U-05 (И-08)](../screens/utm/short-link-u05.png)
+![Короткая ссылка clck.ru U-05 (И-08)](../screens/utm/short-link-u05.png)  
+*Рис. 17. Переход по короткой ссылке `clck.ru` (`U-05`, `И-08`) на `vaccines.html` с сохранением всех UTM-меток.*
